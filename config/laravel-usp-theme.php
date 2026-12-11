@@ -35,11 +35,10 @@ $menu = [
         'url' => 'lattes/dashboard',
         'can' => 'admin',
     ],
-    // Pedidos temporariamente fora do menu (rotas continuam ativas)
-    // [
-    //     'text'    => 'Pedidos',
-    //     'submenu' => $pedidos
-    // ],
+    [
+        'text'    => 'Pedidos',
+        'submenu' => $pedidos
+    ]
 ];
 
 $right_menu = [

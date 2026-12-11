@@ -28,6 +28,10 @@ class PedidoController extends Controller
     }
 
     public function store(PedidoRequest $request){
+        if(!config('pedidos.habilitado')){
+            return redirect()->back()->with('alert-warning', 'Funcionalidade em implementação.');
+        }
+
         if(Gate::allows('user')){
             $user = auth()->user();
             $validated = $request->validated();
