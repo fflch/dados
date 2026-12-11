@@ -6,11 +6,26 @@
     <div class="card-header">
         <b> {{ $prefix }} </b>
     </div>
+    
+    <form action="{{ route('turmas-grad',$prefix) }}" method="GET">
+        <div class="row m-1">
+            <div class="col-md-2">
+                <select class="form-control col-auto" name="semestre">
+                    <option selected value="">Semestre</option>
 
-    <a href="{{ config('app.url') }}/turmas">Voltar</a>
+                    @foreach ($semestres as $sem)
+                        <option value="{{$sem}}">{{$sem}}</option>
+                    @endforeach
+                </select> 
+            </div>
+            
+            <input type="submit" class="btn btn-primary col-auto" value="buscar">
+        </div>
+        
+    </form>
 
     <br>
-    <a href="{{ config('app.url') }}/turmas/{{ $prefix }}/concatenate">Versão Concatenada</a>
+    <a href="{{ route('turmas-grad-concat',[$prefix,20271]) }}">Versão Concatenada</a>
 
     <div class="card-body">
         <table class="table table-bordered">

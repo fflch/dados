@@ -56,8 +56,8 @@ Route::get('restrito/docentes/disciplinas/planilha',[Restrito\DocentesController
 
 use App\Http\Controllers\DisciplinaController;
 Route::get('/turmas', [DisciplinaController::class, 'turmas']);
-Route::get('/turmas/{prefix}', [DisciplinaController::class, 'prefix']);
-Route::get('/turmas/{prefix}/concatenate', [DisciplinaController::class, 'concatenate']);
+Route::get('/turmas/{prefix}', [DisciplinaController::class, 'prefix'])->name('turmas-grad');
+Route::get('/turmas/{prefix}/{semestre}/concatenate/', [DisciplinaController::class, 'concatenate'])->name('turmas-grad-concat');
 
 
 use App\Http\Controllers\LattesController;

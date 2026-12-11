@@ -660,9 +660,9 @@ class ReplicadoTemp
     }
 
     //retorna disciplinas ativas de graduação com nome sigla, turma, nome dos professores e horarios do departamento com prefixo indicado
-    public static function turmasCompleto($prefix){
+    public static function turmasCompleto($prefix, $semestre = null){
         $prefix = strtoupper($prefix);
-        $current = date("Y") . (date("m") > 6 ? 2 : 1);
+        if($semestre == null) $semestre = date("Y") . (date("m") > 6 ? 2 : 1);
 
         # dtaatvdis: Data de ativação desta versão da disciplina de graduação. 
 
@@ -678,7 +678,7 @@ class ReplicadoTemp
 					LEFT JOIN PERIODOHORARIO PH ON
 						O.codperhor = PH.codperhor
                     WHERE 
-                        TR.codtur LIKE '{$current}%' AND TR.coddis LIKE '{$prefix}%'
+                        TR.codtur LIKE '{$semestre}%' AND TR.coddis LIKE '{$prefix}%'
                     AND TR.verdis = (SELECT MAX(DI.verdis) FROM DISCIPLINAGR AS DI WHERE (DI.coddis = TR.coddis) AND dtaatvdis IS NOT NULL)
 					ORDER BY TR.coddis
                     ";

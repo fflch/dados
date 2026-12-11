@@ -2,12 +2,21 @@
 
 namespace App\Http\Controllers;
 
-//use Illuminate\Http\Request;
+use Illuminate\Http\Request;
 use Uspdev\Replicado\DB;
 use App\Utils\ReplicadoTemp;
 
 class DisciplinaController extends Controller
 {
+    private array $semestres = [];
+    public function __construct()
+    {
+        $semestre = (date("m") > 6 ? 2 : 1);
+        $ano = date("Y");
+        $this->semestres[] = $ano.$semestre;
+        //$this->semestres[] = $semestre == 2 ? ($ano).'1': ($ano-1).'2'; //semestre anterior
+        $this->semestres[] = $semestre == 2 ? ($ano+1).'1': ($ano).'2'; //próximo semestre
+    }
     public function turmas(){
         return view('disciplinas.turmas');
     }
@@ -58,27 +67,34 @@ class DisciplinaController extends Controller
         }
         return $turmas;
     }
-    public function prefix($prefix){
+    public function prefix($prefix,Request $request){
 
-        //validar parâmetro
+        $request->validate([
+            'semestre' => 'integer'
+        ]);
+        $semestre = $request->semestre;
+
+        //validar sigla
         if (!preg_match("/[a-z][a-z][a-z]/", $prefix)) {
             abort(403,"parâmetro inválido");
         }
-        $turmas = ReplicadoTemp::turmasCompleto($prefix);
+        $turmas = ReplicadoTemp::turmasCompleto($prefix, $semestre);
 
         return view('disciplinas.turma',[
+            'semestres' => $this->semestres,
             'prefix' => $prefix,
             'turmas' => $this->formataTurmas($turmas),
         ]);
     }
 
-    public function concatenate($prefix){
+    public function concatenate($prefix,$semestre){
+
 
         //validar parâmetro
-        if (!preg_match("/[a-z][a-z][a-z]/", $prefix)) {
+        if (!preg_match("/[a-z][a-z][a-z]/", $prefix) || !is_numeric($semestre)) {
             abort(403,"parâmetro inválido");
         }
-        $turmas = ReplicadoTemp::turmasCompleto($prefix);
+        $turmas = ReplicadoTemp::turmasCompleto($prefix,$semestre);
 
         return view('disciplinas.concatenate',[
             'prefix' => $prefix,
