@@ -31,8 +31,7 @@ class PedidoController extends Controller
         if(Gate::allows('user')){
             $user = auth()->user();
             $validated = $request->validated();
-            $validated['user_codpes'] = $user->codpes;
-            $validated['autor']       = $user->name;
+            $validated['user_id'] = $user->id;
 
             $pedido = Pedido::create($validated);
             $pedido->setStatus('Em Análise');
@@ -78,7 +77,7 @@ class PedidoController extends Controller
 
     public function meus_pedidos(Request $request){
         Gate::authorize('user');
-        $pedidos = Pedido::where('user_codpes', auth()->user()->codpes);
+        $pedidos = Pedido::where('user_id', auth()->id());
         if($request->has('filtro')){
             $pedidos = $pedidos->currentStatus($request->filtro)->get();
         }else{
