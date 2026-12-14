@@ -8321,16 +8321,16 @@
         },
         {
             "name": "uspdev/senhaunica-socialite",
-            "version": "4.5.8",
+            "version": "4.5.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/uspdev/senhaunica-socialite.git",
-                "reference": "8f78488132fefa7f4198fba71c681195b659502a"
+                "reference": "be618a009ad306511687e9f1a20e16792ab42373"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/uspdev/senhaunica-socialite/zipball/8f78488132fefa7f4198fba71c681195b659502a",
-                "reference": "8f78488132fefa7f4198fba71c681195b659502a",
+                "url": "https://api.github.com/repos/uspdev/senhaunica-socialite/zipball/be618a009ad306511687e9f1a20e16792ab42373",
+                "reference": "be618a009ad306511687e9f1a20e16792ab42373",
                 "shasum": ""
             },
             "require": {
@@ -8339,7 +8339,7 @@
                 "laravel/socialite": "^5",
                 "php": "^7 | ^8",
                 "socialiteproviders/manager": "^3 | ^4",
-                "spatie/laravel-permission": "^4 | ^5 | ^6 | ^7"
+                "spatie/laravel-permission": "^4 | ^5 | ^6 | ^7 | ^8"
             },
             "type": "library",
             "extra": {
@@ -8372,9 +8372,10 @@
             "homepage": "https://github.com/uspdev/senhaunica-socialite",
             "support": {
                 "issues": "https://github.com/uspdev/senhaunica-socialite/issues",
-                "source": "https://github.com/uspdev/senhaunica-socialite/tree/4.5.8"
+                "source": "https://github.com/uspdev/senhaunica-socialite/tree/4.5.15"
             },
-            "time": "2026-03-20T14:12:15+00:00"
+            "time": "2026-12-14T14:13:10+00:00",
+            "published-time": "2026-12-14T14:14:07+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
