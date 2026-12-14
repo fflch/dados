@@ -56,6 +56,10 @@ Route::get('restrito/docentes/disciplinas/planilha',[Restrito\DocentesController
 
 use App\Http\Controllers\DisciplinaController;
 Route::get('/turmas', [DisciplinaController::class, 'turmas']);
+Route::get('/turmas/todos/xlsx', [DisciplinaController::class, 'xlsxTodos'])->name('turmas-todos-xlsx');
+Route::get('/turmas/todos/txt', [DisciplinaController::class, 'txtTodos'])->name('turmas-todos-txt');
+Route::get('/turmas/{prefix}/xlsx', [DisciplinaController::class, 'xlsx'])->name('turmas-grad-xlsx');
+Route::get('/turmas/{prefix}/txt', [DisciplinaController::class, 'txt'])->name('turmas-grad-txt');
 Route::get('/turmas/{prefix}', [DisciplinaController::class, 'prefix'])->name('turmas-grad');
 Route::get('/turmas/{prefix}/{semestre}/concatenate/', [DisciplinaController::class, 'concatenate'])->name('turmas-grad-concat');
 
