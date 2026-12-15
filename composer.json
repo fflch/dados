@@ -11,10 +11,12 @@
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.1",
         "laravel/tinker": "^2.10.1",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "maatwebsite/excel": "^3.1",
         "monolog/monolog": "^3.9",
         "spatie/laravel-model-status": "^1.20",
         "spatie/laravel-settings": "^3.9",
+        "uspdev/cache": "^1.1",
         "uspdev/laravel-usp-theme": "^2.8",
         "uspdev/replicado": "^1.28",
         "uspdev/senhaunica-socialite": "^4.5"

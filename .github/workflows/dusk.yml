@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Create .env
-        run: cp .env.example .env
+        run: |
+          cp .env.example .env
+          echo "PEDIDOS_HABILITADO=true" >> .env
 
       - name: Add auth.local to hosts to senhaunica-faker works properly
         run: |

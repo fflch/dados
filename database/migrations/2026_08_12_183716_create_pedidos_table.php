@@ -14,8 +14,10 @@ return new class extends Migration
             $table->string('assunto');
             $table->text('descricao');
 
-            $table->string('user_codpes')->nullable();
-            $table->foreign('user_codpes')->references('codpes')->on('users')->nullOnDelete();
+
+            $table->foreignId('user_id')->constrained();
+
+
         });
     }
 

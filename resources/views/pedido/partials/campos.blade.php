@@ -7,7 +7,7 @@
         @endforeach
     </td>
 
-    <td>{{ $pedido->autor }}</td>
+    <td>{{ $pedido->user?->name }}</td>
 
     <td class="text-break">{{ $pedido->assunto }}</td>
 
