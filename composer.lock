@@ -8222,18 +8222,66 @@
             "published-time": "2026-11-10T18:15:42+00:00"
         },
         {
-            "name": "uspdev/laravel-usp-theme",
-            "version": "2.8.23",
+            "name": "uspdev/cadastros-auxiliares-client",
+            "version": "1.0.4",
             "source": {
                 "type": "git",
-                "url": "https://github.com/uspdev/laravel-usp-theme.git",
-                "reference": "c84716cb02ef568fd557ff7b8b99d027021e0abb"
+                "url": "https://github.com/uspdev/cadastros-auxiliares-client.git",
+                "reference": "28e27a8238496cac3a181864dff11b59e55f5a8d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/uspdev/laravel-usp-theme/zipball/c84716cb02ef568fd557ff7b8b99d027021e0abb",
-                "reference": "c84716cb02ef568fd557ff7b8b99d027021e0abb",
+                "url": "https://api.github.com/repos/uspdev/cadastros-auxiliares-client/zipball/28e27a8238496cac3a181864dff11b59e55f5a8d",
+                "reference": "28e27a8238496cac3a181864dff11b59e55f5a8d",
                 "shasum": ""
+            },
+            "require": {
+                "illuminate/cache": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Uspdev\\CadastrosAuxiliaresClient\\CadastrosAuxiliaresClientServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Uspdev\\CadastrosAuxiliaresClient\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Laravel client for cadastros-auxiliares webservice endpoints",
+            "support": {
+                "issues": "https://github.com/uspdev/cadastros-auxiliares-client/issues",
+                "source": "https://github.com/uspdev/cadastros-auxiliares-client/tree/1.0.4"
+            },
+            "time": "2026-08-31T18:26:45+00:00",
+            "published-time": "2026-08-31T19:11:36+00:00"
+        },
+        {
+            "name": "uspdev/laravel-usp-theme",
+            "version": "2.8.47",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/uspdev/laravel-usp-theme.git",
+                "reference": "62f208c29d92713166ef02c8cc5efb0c94b4b778"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/uspdev/laravel-usp-theme/zipball/62f208c29d92713166ef02c8cc5efb0c94b4b778",
+                "reference": "62f208c29d92713166ef02c8cc5efb0c94b4b778",
+                "shasum": ""
+            },
+            "require": {
+                "uspdev/cadastros-auxiliares-client": "^1"
             },
             "type": "library",
             "extra": {
@@ -8267,9 +8315,10 @@
             "description": "usp theme for laravel",
             "support": {
                 "issues": "https://github.com/uspdev/laravel-usp-theme/issues",
-                "source": "https://github.com/uspdev/laravel-usp-theme/tree/2.8.23"
+                "source": "https://github.com/uspdev/laravel-usp-theme/tree/2.8.47"
             },
-            "time": "2025-12-04T17:51:35+00:00"
+            "time": "2026-12-07T03:39:15+00:00",
+            "published-time": "2026-12-07T03:41:45+00:00"
         },
         {
             "name": "uspdev/replicado",

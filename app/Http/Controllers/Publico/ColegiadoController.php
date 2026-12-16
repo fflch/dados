@@ -23,6 +23,8 @@ class ColegiadoController extends Controller
 
         }
 
+        $codclg = (int) $codclg;
+
         $nomeClg = Pessoa::retornarNomeColegiado($codclg, $sglclg);
 
         if(!$nomeClg){

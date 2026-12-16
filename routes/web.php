@@ -27,7 +27,8 @@ Route::get('/restrito', [RestritoController::class, 'restrito']);
 # Colegiados
 use App\Http\Controllers\Publico\ColegiadoController;
 Route::get('/colegiados', [ColegiadoController::class, 'index']);
-Route::get('/colegiados/{codclg}/{sglclg}', [ColegiadoController::class, 'show']);
+Route::get('/colegiados/{codclg}/{sglclg}', [ColegiadoController::class, 'show'])
+    ->whereNumber('codclg')->whereAlpha('sglclg');
 
 use App\Http\Controllers\Restrito;
 Route::get('restrito/graduacao', [Restrito\GraduacaoController::class,'index']);
