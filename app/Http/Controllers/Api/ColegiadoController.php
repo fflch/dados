@@ -18,12 +18,15 @@ class ColegiadoController extends Controller
  
     public function show($codclg, $sglclg,  Request $request){     
         
+        $codclg = (int) $codclg;
+
         $nomeClg = Pessoa::retornarNomeColegiado($codclg, $sglclg);
 
         if(!$nomeClg){
-            $request->session()->flash('alert-danger', "Colegiado não encontrado. Busque pelos colegiados listados abaixo.");
-            return redirect("/colegiados");
-        
+            return response()->json(
+                ['message' => 'Colegiado não encontrado.'],
+                404, [], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+            );
         }
         $auxs = Pessoa::listarTitularesSuplentesDoColegiado($codclg, $sglclg);
 

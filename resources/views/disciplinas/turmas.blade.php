@@ -9,20 +9,26 @@
 
   <div class="card-body">
     <ul>
-      <li><a href="{{ config('app.url') }}/turmas/flg">Departamento de Geografia</a></li>
-      <li><a href="{{ config('app.url') }}/turmas/flh">Departamento de História</a></li>
-
-      <li><a href="{{ config('app.url') }}/turmas/flo">Departamento de Letras Orientais</a> </li>
-      <li><a href="{{ config('app.url') }}/turmas/flt">Departamento de Teoria Literária e Literatura Comparada</a></li>
-      <li><a href="{{ config('app.url') }}/turmas/flc">Departamento de Letras Clássicas e Vernáculas</a> </li>
-      <li><a href="{{ config('app.url') }}/turmas/fll">Departamento de Linguística</a> </li>
-      <li><a href="{{ config('app.url') }}/turmas/flm">Departamento de Letras Modernas</a> </li>
-
-      <li><a href="{{ config('app.url') }}/turmas/fsl">Departamento de Sociologia</a> </li>
-      <li><a href="{{ config('app.url') }}/turmas/fla">Departamento de Antropologia</a> </li>
-      <li><a href="{{ config('app.url') }}/turmas/flp">Departamento de Ciência Política</a></li>
-      <li><a href="{{ config('app.url') }}/turmas/flf">Departamento de Filosofia</a></li>
+      @foreach ($departamentos as $sigla => $nome)
+        <li><a href="{{ route('turmas-grad', $sigla) }}">{{ $nome }}</a></li>
+      @endforeach
     </ul>
+
+    <hr>
+    <b>Baixar todos os departamentos</b>
+    <form method="GET" class="form-inline mt-2">
+      <select class="form-control mr-2" name="semestre">
+        @foreach ($semestres as $sem)
+          <option value="{{ $sem }}">{{ $sem }}</option>
+        @endforeach
+      </select>
+      <button type="submit" class="btn btn-success mr-2" formaction="{{ route('turmas-todos-xlsx') }}">
+        Planilha (.xlsx) – uma aba por departamento
+      </button>
+      <button type="submit" class="btn btn-secondary" formaction="{{ route('turmas-todos-txt') }}">
+        Versão concatenada (.txt)
+      </button>
+    </form>
   </div>
 </div>
 

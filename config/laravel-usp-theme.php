@@ -33,7 +33,6 @@ $menu = [
     [
         'text' => 'Lattes',
         'url' => 'lattes/dashboard',
-        'can' => 'admin',
     ],
     [
         'text'    => 'Pedidos',
