@@ -32,6 +32,7 @@ Route::get('/colegiados/{codclg}/{sglclg}', [ColegiadoController::class, 'show']
 
 use App\Http\Controllers\Restrito;
 Route::get('restrito/graduacao', [Restrito\GraduacaoController::class,'index']);
+Route::get('restrito/graduacao/evasao', [Restrito\GraduacaoController::class,'evasao'])->name('evasao-gr');
 
 Route::get('restrito/posgraduacao', [Restrito\PosGraduacaoController::class,'index']);
 Route::get('restrito/posgraduacao/eleicao', [Restrito\PosGraduacaoController::class,'listarEleicao'])->name('pos-eleicao');
